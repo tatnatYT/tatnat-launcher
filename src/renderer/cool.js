@@ -1,5 +1,4 @@
-// The fun layer: 3D Minecraft heads, the startup splash, the yellow title splash text,
-// the play-button block burst and staggered list animations. Loaded before renderer.js.
+// 3D Minecraft heads, the startup splash and list entrance animations. Loaded before renderer.js.
 (() => {
   const TATNAT_SKIN = '../../assets/tatnat-skin.png';
 
@@ -84,51 +83,6 @@
     setTimeout(() => { splash.classList.add('gone'); setTimeout(() => splash.remove(), 600); }, wait);
   };
   setTimeout(() => window.hideSplash(), 6000); // never get stuck behind it
-
-  // ---------- Minecraft-style yellow splash text by the title ----------
-  const SPLASHES = [
-    'Made by tatnat!', 'Subscribe!', '100x cooler!', 'Now with FPS Boost!', 'Fabric powered!',
-    'Also try Minecraft!', 'Modpacks!', 'Texture packs!', 'Sodium inside!', 'Blocky!',
-    'Pixel perfect!', 'youtube.com/@tatnatmc', 'Every version!', 'Not affiliated with Mojang!', 'Hi!',
-  ];
-  const hero = document.querySelector('.hero-text');
-  const splashText = document.createElement('div');
-  splashText.className = 'mc-splash';
-  splashText.textContent = SPLASHES[(Math.random() * SPLASHES.length) | 0];
-  splashText.title = 'Click for another one';
-  splashText.addEventListener('click', () => {
-    let next;
-    do next = SPLASHES[(Math.random() * SPLASHES.length) | 0]; while (next === splashText.textContent);
-    splashText.textContent = next;
-  });
-  // Sits at the end of the title like the real one; wraps the h1 because updateHero() rewrites its text.
-  const h1 = document.getElementById('heroVersion');
-  const wrap = document.createElement('div');
-  wrap.className = 'title-wrap';
-  h1.replaceWith(wrap);
-  wrap.append(h1, splashText);
-
-  // ---------- PLAY: block burst ----------
-  const COLORS = ['#6cbf3f', '#86603a', '#8a8a8a', '#4fe3e0', '#b49cff', '#4fa52c'];
-  document.getElementById('play').addEventListener('click', e => {
-    const btn = e.currentTarget;
-    if (btn.disabled || btn.classList.contains('running')) return;
-    const r = btn.getBoundingClientRect();
-    for (let i = 0; i < 18; i++) {
-      const p = document.createElement('i');
-      p.className = 'burst';
-      const angle = (Math.PI * 2 * i) / 18 + Math.random() * 0.4;
-      const dist = 60 + Math.random() * 70;
-      p.style.left = `${r.left + r.width / 2}px`;
-      p.style.top = `${r.top + r.height / 2}px`;
-      p.style.background = COLORS[i % COLORS.length];
-      p.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
-      p.style.setProperty('--dy', `${Math.sin(angle) * dist - 30}px`);
-      p.style.setProperty('--rot', `${(Math.random() * 360) | 0}deg`);
-      document.body.append(p);
-      setTimeout(() => p.remove(), 800);
-    }
-  }, true);
 
   // ---------- staggered entrance for list items ----------
   const stagger = list => {

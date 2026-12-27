@@ -2,6 +2,13 @@
   "builds": [
     {
       "loader": "fabric",
+      "from": "26.4",
+      "until": "26.5",
+      "file": "tatnat-client-mc26.4.1-1.0.0.jar",
+      "built": "26.4.1"
+    },
+    {
+      "loader": "fabric",
       "from": "26.3",
       "until": "26.4",
       "file": "tatnat-client-mc26.3-1.0.0.jar",
@@ -188,6 +195,13 @@
       "until": "1.13",
       "file": "tatnat-client-mc1.12.2-1.0.0.jar",
       "built": "1.12.2"
+    },
+    {
+      "loader": "neoforge",
+      "from": "26.4",
+      "until": "26.5",
+      "file": "tatnat-client-neoforge-mc26.4.1-1.0.0.jar",
+      "built": "26.4.1"
     },
     {
       "loader": "neoforge",

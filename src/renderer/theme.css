@@ -360,7 +360,7 @@ input:not(.switch):focus, select:focus { border-color: var(--accent); box-shadow
 .brand-text .version-pill { white-space: nowrap; }
 
 /* ---------- background art (backgrounds.js) ---------- */
-.bg-stage, .bg-sparkles { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.bg-stage { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 .bg-layer { position: absolute; inset: 0; }
 /* The whole picture fits; the space around it is a soft, blurred copy of the same picture. */
 .bg-fill { position: absolute; inset: -40px; background: center / cover no-repeat; filter: blur(28px) brightness(.55) saturate(1.2); }
@@ -370,30 +370,6 @@ input:not(.switch):focus, select:focus { border-color: var(--accent); box-shadow
 }
 @keyframes bg-drift { from { transform: scale(1) translate(0, 0); } to { transform: scale(1.035) translate(-1.2%, -.8%); } }
 
-/* Swapping: the old picture zooms out and blurs away, the new one sharpens in behind a light sweep. */
-.bg-layer.enter { animation: bg-enter .9s cubic-bezier(.2,.8,.2,1) both; }
-.bg-layer.leave { animation: bg-leave .9s cubic-bezier(.4,0,.2,1) both; }
-@keyframes bg-enter { from { opacity: 0; transform: scale(1.12); filter: blur(14px) brightness(1.6); } to { opacity: 1; transform: none; filter: none; } }
-@keyframes bg-leave { from { opacity: 1; transform: none; filter: none; } to { opacity: 0; transform: scale(.92); filter: blur(10px); } }
-.bg-sweep {
-  position: absolute; inset: -20%; z-index: 0; pointer-events: none;
-  background: linear-gradient(105deg, transparent 35%, rgba(180,156,255,.0) 40%, rgba(180,156,255,.38) 50%, rgba(255,255,255,.18) 52%, transparent 62%);
-  animation: bg-sweep .9s cubic-bezier(.4,0,.2,1) both;
-}
-.bg-sweep.back { transform: scaleX(-1); }
-@keyframes bg-sweep { from { translate: -60% 0; opacity: 0; } 25% { opacity: 1; } to { translate: 60% 0; opacity: 0; } }
-
-/* Twinkling pixel stars and the odd shooting star over the picture. */
-.bg-star { position: absolute; width: 3px; height: 3px; background: #e9e2ff; box-shadow: 0 0 6px 1px rgba(180,156,255,.8); opacity: 0; animation: bg-twinkle var(--d, 4s) ease-in-out var(--delay, 0s) infinite; }
-.bg-star.big { width: 4px; height: 4px; }
-@keyframes bg-twinkle { 0%, 100% { opacity: 0; transform: scale(.6); } 50% { opacity: .9; transform: scale(1.2); } }
-.bg-shoot {
-  position: absolute; width: 140px; height: 2px; border-radius: 2px; opacity: 0;
-  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.9) 70%, #d9ccff);
-  box-shadow: 0 0 10px rgba(180,156,255,.9); transform: rotate(-28deg);
-  animation: bg-shoot 1.1s ease-out forwards;
-}
-@keyframes bg-shoot { 0% { opacity: 0; translate: 0 0; } 15% { opacity: 1; } 100% { opacity: 0; translate: -320px 170px; } }
 /* Keep text readable: darker on the left and at the bottom, and much darker away from the Play tab. */
 main::after {
   content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
@@ -420,21 +396,16 @@ main:not(:has(#tab-play.active))::after { background-color: rgba(12,11,16,.82); 
 .flappy { background: rgba(14,12,20,.12); }
 
 /* Moving layers get their own GPU layer, so animating them never repaints the page. */
-.bg-img, .bg-fill, .bg-layer, .bg-sweep, .bg-star, .bg-shoot { will-change: transform, opacity; backface-visibility: hidden; }
+.bg-img, .bg-fill, .bg-layer { will-change: transform, opacity; backface-visibility: hidden; }
 .bg-img { animation-name: bg-drift3d; }
 @keyframes bg-drift3d { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-1.2%, -.8%, 0) scale(1.035); } }
 
 /* Settings > Background effects (backgrounds.js sets data-bgfx on <html>). */
 /* Smooth: no blur while swapping and no constant drift (the parts slow graphics cards struggle with). */
 html[data-bgfx="smooth"] .bg-img { animation: none; }
-html[data-bgfx="smooth"] .bg-layer.enter { animation-name: bg-enter-smooth; }
-html[data-bgfx="smooth"] .bg-layer.leave { animation-name: bg-leave-smooth; }
 html[data-bgfx="smooth"] body::before, html[data-bgfx="smooth"] body::after { animation: none; }
-@keyframes bg-enter-smooth { from { opacity: 0; transform: scale(1.08); } to { opacity: 1; transform: none; } }
-@keyframes bg-leave-smooth { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(.94); } }
 /* Off: a still picture, swapped instantly. */
-html[data-bgfx="off"] .bg-img, html[data-bgfx="off"] .bg-star { animation: none; }
-html[data-bgfx="off"] .bg-sparkles, html[data-bgfx="off"] .bg-sweep { display: none; }
+html[data-bgfx="off"] .bg-img { animation: none; }
 html[data-bgfx="off"] .bg-layer.enter, html[data-bgfx="off"] .bg-layer.leave { animation: none; }
 html[data-bgfx="off"] .bg-layer.leave { opacity: 0; }
 html[data-bgfx="off"] body::before, html[data-bgfx="off"] body::after { animation: none; }

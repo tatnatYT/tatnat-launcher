@@ -153,7 +153,7 @@
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     g.textAlign = 'center';
     g.fillStyle = '#fff';
-    g.font = "20px 'Press Start 2P', monospace";
+    g.font = "700 24px Inter, sans-serif";
     if (state !== 'ready') {
       g.fillStyle = 'rgba(0,0,0,.5)';
       g.fillText(String(score), SW / 2 + 3, 46);
@@ -166,7 +166,7 @@
     g.fillText('BEST ' + best(), SW - 14, 24);
     g.textAlign = 'center';
     if (state === 'ready') {
-      g.font = "13px 'Press Start 2P', monospace";
+      g.font = "700 16px Inter, sans-serif";
       g.fillText('FLAPPY ' + (window.flappyPlayerName?.() || 'BIRD').toUpperCase(), SW / 2, SH * 0.24);
       g.font = '600 13px Inter, sans-serif';
       g.fillStyle = '#9a95a8';
@@ -176,7 +176,7 @@
       g.fillStyle = 'rgba(16,14,15,.72)';
       g.fillRect(0, 0, SW, SH);
       g.fillStyle = '#8a63e8';
-      g.font = "16px 'Press Start 2P', monospace";
+      g.font = "700 20px Inter, sans-serif";
       g.fillText('GAME OVER', SW / 2, SH * 0.36);
       g.fillStyle = '#fff';
       g.font = '700 15px Inter, sans-serif';
